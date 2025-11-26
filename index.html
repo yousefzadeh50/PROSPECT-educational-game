@@ -1,1 +1,2516 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English for Schools - Prospect 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #4cd964;
+            --warning: #ff9500;
+            --danger: #ff3b30;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #2c3e50;
+            --text-light: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* کنترل‌ها */
+        .controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 1.3em;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 6px;
+            -webkit-appearance: none;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            background: var(--primary-dark);
+            transform: scale(1.2);
+        }
+
+        #helpBtn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            font-size: 1.3em;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        #helpBtn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        /* اطلاعات طراح */
+        .designer-info {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 1s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 999;
+        }
+
+        .designer-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-left: 15px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .designer-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .designer-name {
+            font-size: 0.85em;
+            color: var(--dark);
+            text-align: center;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* صفحه اصلی */
+        .main-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+            padding-top: 30px;
+        }
+
+        .main-title {
+            font-size: 4em;
+            color: white;
+            text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .sub-title {
+            font-size: 3.5em;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 700;
+            text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .sub-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #f093fb, transparent);
+            border-radius: 2px;
+        }
+
+        .lessons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .lesson-card h3 {
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .lesson-card p {
+            color: var(--text-light);
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        .lesson-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .lesson-card:hover .lesson-icon {
+            transform: scale(1.2) rotate(10deg);
+            color: var(--accent);
+        }
+
+        /* صفحه درس */
+        .lesson-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-left: 20px;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            transform: translateX(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            color: var(--dark);
+            font-weight: 700;
+            flex: 1;
+            text-align: center;
+        }
+
+        .lesson-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: var(--transition);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .section-btn:hover::before {
+            left: 100%;
+        }
+
+        .section-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+        }
+
+        .section-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            min-height: 600px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-audio-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: var(--transition);
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .section-audio-btn:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .text-content {
+            line-height: 1.8;
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .english-text {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .conversation-line {
+            margin-bottom: 15px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: rgba(102, 126, 234, 0.05);
+            border-right: 4px solid var(--primary);
+            transition: var(--transition);
+            direction: ltr;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .conversation-line:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(5px);
+        }
+
+        .clickable-word {
+            color: var(--primary);
+            cursor: pointer;
+            border-bottom: 2px dotted var(--primary);
+            transition: var(--transition);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .clickable-word:hover {
+            background: rgba(102, 126, 234, 0.15);
+            border-bottom-style: solid;
+            transform: translateY(-2px);
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .audio-btn {
+            background: linear-gradient(135deg, var(--success), #34c759);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: var(--transition);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .audio-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #34c759, #30b453);
+        }
+
+        .audio-btn.small {
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        /* دیکشنری شناور */
+        .dictionary-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            width: 90%;
+            max-width: 600px;
+            animation: popIn 0.5s ease;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .popup-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 2em;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-popup:hover {
+            color: var(--danger);
+            background: rgba(255, 59, 48, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .word-title {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .word-info p {
+            margin: 15px 0;
+            line-height: 1.6;
+            font-size: 1.1em;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .word-info strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .example-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .example-title {
+            font-size: 1.4em;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .related-words {
+            margin-top: 20px;
+        }
+
+        .related-word-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .related-word-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        /* بخش‌های خاص */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .grammar-table th, .grammar-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .grammar-table th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+        }
+
+        .grammar-table tr:nth-child(even) {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .practice-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .practice-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .interactive-exercise {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .exercise-title {
+            font-size: 1.4em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* بخش Find It تعاملی */
+        .findit-text {
+            line-height: 2;
+            font-size: 1.2em;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px dashed rgba(102, 126, 234, 0.3);
+        }
+
+        .findit-word {
+            cursor: pointer;
+            padding: 2px 4px;
+            margin: 0 2px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .findit-word:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .findit-word.selected {
+            background: rgba(102, 126, 234, 0.2);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .check-answers-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: var(--transition);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 20px auto;
+            font-weight: 600;
+        }
+
+        .check-answers-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Photo Dictionary */
+        .photo-dictionary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .photo-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .photo-word {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .photo-meaning {
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+
+        /* آزمون */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            padding: 12px 20px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            background: rgba(102, 126, 234, 0.2);
+            border-left: 4px solid var(--primary);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: var(--transition);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 30px auto 0;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* تمرینات کتاب کار */
+        .workbook-exercise {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .workbook-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .workbook-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: var(--transition);
+        }
+
+        .workbook-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .workbook-select {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* واکنش‌گرایی */
+        @media (max-width: 1024px) {
+            .main-title {
+                font-size: 3.2em;
+            }
+            
+            .sub-title {
+                font-size: 2.8em;
+            }
+            
+            .lessons-container {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .sub-title {
+                font-size: 2.2em;
+            }
+            
+            .lessons-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .lesson-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .designer-info {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                margin-top: 50px;
+                justify-content: center;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .lesson-title {
+                font-size: 1.7em;
+            }
+            
+            .section-content {
+                padding: 25px;
+            }
+            
+            .control-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1em;
+            }
+            
+            .controls {
+                flex-direction: column;
+                padding: 8px 12px;
+            }
+            
+            .volume-control {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .volume-slider {
+                width: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .sub-title {
+                font-size: 1.8em;
+            }
+            
+            .lesson-card {
+                padding: 25px 20px;
+                height: 180px;
+            }
+            
+            .lesson-card h3 {
+                font-size: 1.6em;
+            }
+            
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1em;
+            }
+            
+            .lesson-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .back-btn {
+                margin-left: 0;
+            }
+            
+            .audio-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .photo-dictionary {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- موسیقی زمینه -->
+    <audio id="bgMusic" loop volume="0.3">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- کنترل‌ها -->
+    <div class="controls">
+        <button id="musicToggle" class="control-btn">🔊</button>
+        <div class="volume-control">
+            <span>صدا:</span>
+            <input type="range" min="0" max="1" step="0.1" value="0.3" class="volume-slider" id="volumeSlider">
+        </div>
+    </div>
+    
+    <!-- دکمه راهنما -->
+    <button id="helpBtn" class="control-btn">?</button>
+    
+    <!-- اطلاعات طراح -->
+    <div class="designer-info">
+        <img src="https://s34.picofile.com/file/8488183492/2.png" alt="Designer" class="designer-img">
+        <div class="designer-name">Designer<br>A.R. Yousefzadeh</div>
+    </div>
+    
+    <!-- صفحه اصلی -->
+    <div id="mainPage" class="page active">
+        <header class="main-header">
+            <h1 class="main-title">English for Schools</h1>
+            <h2 class="sub-title">Prospect 3</h2>
+        </header>
+        
+        <div class="lessons-container">
+            <div class="lesson-card" data-lesson="1">
+                <div class="lesson-icon"><i class="fas fa-user-circle"></i></div>
+                <h3>Lesson 1</h3>
+                <p>Personality</p>
+            </div>
+            <div class="lesson-card" data-lesson="2">
+                <div class="lesson-icon"><i class="fas fa-plane"></i></div>
+                <h3>Lesson 2</h3>
+                <p>Travel</p>
+            </div>
+            <div class="lesson-card" data-lesson="3">
+                <div class="lesson-icon"><i class="fas fa-gift"></i></div>
+                <h3>Lesson 3</h3>
+                <p>Festivals and Ceremonies</p>
+            </div>
+            <div class="lesson-card" data-lesson="4">
+                <div class="lesson-icon"><i class="fas fa-concierge-bell"></i></div>
+                <h3>Lesson 4</h3>
+                <p>Services</p>
+            </div>
+            <div class="lesson-card" data-lesson="5">
+                <div class="lesson-icon"><i class="fas fa-tv"></i></div>
+                <h3>Lesson 5</h3>
+                <p>Media</p>
+            </div>
+            <div class="lesson-card" data-lesson="6">
+                <div class="lesson-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Lesson 6</h3>
+                <p>Health and Injuries</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحه درس -->
+    <div id="lessonPage" class="page">
+        <header class="lesson-header">
+            <button id="backToMain" class="back-btn">
+                <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+            </button>
+            <h1 id="lessonTitle" class="lesson-title">Lesson 1: Personality</h1>
+        </header>
+        
+        <div class="lesson-sections">
+            <button class="section-btn" data-section="conversation">
+                <i class="fas fa-comments"></i> Conversation
+            </button>
+            <button class="section-btn" data-section="practice">
+                <i class="fas fa-chalkboard-teacher"></i> Practice 1&2
+            </button>
+            <button class="section-btn" data-section="language">
+                <i class="fas fa-music"></i> Language Melody
+            </button>
+            <button class="section-btn" data-section="grammar">
+                <i class="fas fa-book"></i> Grammar
+            </button>
+            <button class="section-btn" data-section="findit">
+                <i class="fas fa-search"></i> Find It
+            </button>
+            <button class="section-btn" data-section="listening">
+                <i class="fas fa-headphones"></i> Listening
+            </button>
+            <button class="section-btn" data-section="roleplay">
+                <i class="fas fa-theater-masks"></i> Role Play
+            </button>
+            <button class="section-btn" data-section="photodict">
+                <i class="fas fa-images"></i> Photo Dictionary
+            </button>
+            <button class="section-btn" data-section="workbook">
+                <i class="fas fa-tasks"></i> Workbook
+            </button>
+            <button class="section-btn" data-section="quiz">
+                <i class="fas fa-file-alt"></i> Quiz
+            </button>
+        </div>
+        
+        <div id="sectionContent" class="section-content">
+            <!-- محتوای هر بخش اینجا نمایش داده می‌شود -->
+        </div>
+    </div>
+    
+    <!-- دیکشنری شناور -->
+    <div id="dictionaryPopup" class="dictionary-popup">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <h3 id="wordTitle" class="word-title"></h3>
+            <div class="word-info">
+                <p><strong>تلفظ:</strong> <span id="wordPronunciation"></span></p>
+                <p><strong>معنی:</strong> <span id="wordMeaning"></span></p>
+                <p><strong>مترادف:</strong> <span id="wordSynonyms"></span></p>
+            </div>
+            <div class="related-words">
+                <h4 class="example-title">کلمات مرتبط:</h4>
+                <div id="relatedWordsList"></div>
+            </div>
+            <div class="example-section">
+                <h4 class="example-title">مثال:</h4>
+                <p id="wordExample" class="english-text"></p>
+                <p id="exampleTranslation"></p>
+                <div class="audio-controls">
+                    <button id="playWord" class="audio-btn small">
+                        <i class="fas fa-volume-up"></i> تلفظ کلمه
+                    </button>
+                    <button id="playExample" class="audio-btn small">
+                        <i class="fas fa-play-circle"></i> پخش مثال
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // داده‌های کامل درس‌ها
+            const lessonsData = {
+                1: {
+                    title: "Lesson 1: Personality",
+                    sections: {
+                        conversation: {
+                            title: "Conversation",
+                            content: `<div class="conversation-line">
+                                <div>
+                                    <strong>Ehsan:</strong> Who is your <span class="clickable-word" data-word="friend">best friend</span> at school?
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Who is your best friend at school?')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Parham:</strong> Reza.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Reza')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Ehsan:</strong> What's he like?
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('What is he like?')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Parham:</strong> Oh, he is really great! He's <span class="clickable-word" data-word="clever">clever</span> and <span class="clickable-word" data-word="kind">kind</span>.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Oh, he is really great! He is clever and kind.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Ehsan:</strong> Is he <span class="clickable-word" data-word="hard-working">hard-working</span> too?
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Is he hard-working too?')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Parham:</strong> Yes! And he's always very <span class="clickable-word" data-word="helpful">helpful</span>.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Yes! And he is always very helpful.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Ehsan:</strong> How?
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('How?')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Parham:</strong> He always helps me with my lessons.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('He always helps me with my lessons.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        practice: {
+                            title: "Practice 1&2",
+                            content: `<div class="practice-item">
+                                <h4>Practice 1 → Talking about personality (1)</h4>
+                                <p>- Are you <span class="clickable-word" data-word="hard-working">hard-working</span>? <strong>Yes, I am.</strong></p>
+                                <p>- Is he <span class="clickable-word" data-word="clever">clever</span>? <strong>Yes, he is.</strong></p>
+                                <p>- Is Zahra <span class="clickable-word" data-word="talkative">talkative</span>? <strong>No, she isn't.</strong></p>
+                                <p>- Are they <span class="clickable-word" data-word="neat">neat</span>? <strong>Yes, they are.</strong></p>
+                                <p>- Are they <span class="clickable-word" data-word="upset">upset</span>? <strong>No, they're not.</strong></p>
+                            </div>
+                            <div class="practice-item">
+                                <h4>Practice 2 → Talking about personality (2)</h4>
+                                <p>- What's your <span class="clickable-word" data-word="friend">friend</span> like? <strong>He's very <span class="clickable-word" data-word="funny">funny</span>.</strong></p>
+                                <p>- What's your mother like? <strong>She's very <span class="clickable-word" data-word="kind">kind</span> and <span class="clickable-word" data-word="patient">patient</span>.</strong></p>
+                                <p>- What's he like? <strong>He is <span class="clickable-word" data-word="quiet">quiet</span>.</strong></p>
+                                <p>- What's she like? <strong>She is <span class="clickable-word" data-word="clever">clever</span>.</strong></p>
+                                <p>- What are you like? <strong>I'm a bit <span class="clickable-word" data-word="serious">serious</span>.</strong></p>
+                                <p>- What are they like? <strong>They are very <span class="clickable-word" data-word="kind">kind</span>.</strong></p>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        language: {
+                            title: "Language Melody",
+                            content: `<p>Listen to the conversation and pay attention to the intonations of 'affirmative' sentences.</p>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Teacher:</strong> Farzaneh is a <span class="clickable-word" data-word="clever">clever</span> student. Everybody likes her.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Farzaneh is a clever student. Everybody likes her.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Samira:</strong> Yes. I know. She is also very <span class="clickable-word" data-word="helpful">helpful</span>.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Yes. I know. She is also very helpful.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Teacher:</strong> Well, you can ask her for help.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Well, you can ask her for help.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Samira:</strong> Ok, I'll ask her to help me with my English.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Ok, I will ask her to help me with my English.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <p>Listen to the sentences below and then practice.</p>
+                            <div class="practice-item">
+                                <p>1. He's very <span class="clickable-word" data-word="kind">kind</span>.</p>
+                                <p>2. She's very <span class="clickable-word" data-word="patient">patient</span>.</p>
+                                <p>3. You are very <span class="clickable-word" data-word="clever">clever</span>.</p>
+                                <p>4. Everybody likes her.</p>
+                                <p>5. I do my homework.</p>
+                                <p>6. She works for a company.</p>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        grammar: {
+                            title: "Grammar",
+                            content: `<p>Look at the tables below and listen to your teacher's explanations.</p>
+                            <table class="grammar-table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2">Affirmative</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>I</td>
+                                        <td>am</td>
+                                    </tr>
+                                    <tr>
+                                        <td>He</td>
+                                        <td>is</td>
+                                    </tr>
+                                    <tr>
+                                        <td>She</td>
+                                        <td>is happy.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>We</td>
+                                        <td>are</td>
+                                    </tr>
+                                    <tr>
+                                        <td>You</td>
+                                        <td>are</td>
+                                    </tr>
+                                    <tr>
+                                        <td>They</td>
+                                        <td>are</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><strong>Examples:</strong></p>
+                            <ul>
+                                <li>Ali is <span class="clickable-word" data-word="clever">clever</span>.</li>
+                                <li>It is red.</li>
+                                <li>Zahra and Nadia are <span class="clickable-word" data-word="generous">generous</span>.</li>
+                            </ul>
+                            <table class="grammar-table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2">Question</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Am</td>
+                                        <td>I</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Is</td>
+                                        <td>he</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Is</td>
+                                        <td>she careful?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Are</td>
+                                        <td>we</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Are</td>
+                                        <td>you</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Are</td>
+                                        <td>they</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><strong>Negative Examples:</strong></p>
+                            <ul>
+                                <li>I am not <span class="clickable-word" data-word="talkative">talkative</span>.</li>
+                                <li>He is not <span class="clickable-word" data-word="shy">shy</span>.</li>
+                                <li>They are not <span class="clickable-word" data-word="rude">rude</span>.</li>
+                            </ul>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        findit: {
+                            title: "Find It",
+                            content: `<div class="practice-item">
+                                <h4>Find and underline "to be" verbs in the passage below.</h4>
+                                <p>Click on the "to be" verbs (am, is, are) in the text below:</p>
+                                <div class="findit-text" id="finditText">
+                                    I'm Mohsen. This is my classroom. There are 25 students in my class. I have a lot of friends. My best friend is Vahid. He's a good student. He is helpful and hard-working, but he is not very careful. He usually forgets important things. It's a big problem.
+                                </div>
+                                <button class="check-answers-btn" onclick="checkFindItAnswers()">
+                                    <i class="fas fa-check"></i> بررسی پاسخ‌ها
+                                </button>
+                                <div id="finditResult" style="margin-top: 15px; text-align: center; font-weight: 600;"></div>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        listening: {
+                            title: "Listening",
+                            content: `<div class="practice-item">
+                                <h4>A) Listen to the conversation and fill out the table below.</h4>
+                                <p>Name: ________</p>
+                                <p>Personality: ________</p>
+                            </div>
+                            <div class="practice-item">
+                                <h4>B) Listen to the audio and answer the questions below.</h4>
+                                <p>1. What's Iran like?</p>
+                                <p>Iran is a ...... country.</p>
+                                <p>2. What are Iranian people like?</p>
+                                <p>Iranian people are......, ......, ...... and .......</p>
+                            </div>
+                            <div class="audio-controls">
+                                <button class="audio-btn" onclick="playSectionAudio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')">
+                                    <i class="fas fa-play"></i> پخش فایل شنیداری بخش A
+                                </button>
+                                <button class="audio-btn" onclick="playSectionAudio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3')">
+                                    <i class="fas fa-play"></i> پخش فایل شنیداری بخش B
+                                </button>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        roleplay: {
+                            title: "Role Play",
+                            content: `<div class="practice-item">
+                                <h4>موقعیت: معرفی یک دوست جدید</h4>
+                                <p>در این نقش‌آفرینی، شما باید دوست جدید خود را به دوست دیگرتان معرفی کنید و درباره شخصیت او صحبت کنید.</p>
+                                
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Sarah:</strong> Hi Alex! I want you to meet my new friend, Emma. She just moved here from London.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('Hi Alex! I want you to meet my new friend, Emma. She just moved here from London.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Alex:</strong> Nice to meet you, Emma! Welcome to our school.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('Nice to meet you, Emma! Welcome to our school.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Emma:</strong> Thank you, Alex. It's nice to meet you too.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('Thank you, Alex. It is nice to meet you too.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Sarah:</strong> Emma is really <span class="clickable-word" data-word="friendly">friendly</span> and <span class="clickable-word" data-word="outgoing">outgoing</span>. She already knows many students in our class.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('Emma is really friendly and outgoing. She already knows many students in our class.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Alex:</strong> That's great! What do you like to do in your free time, Emma?
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('That is great! What do you like to do in your free time, Emma?')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Emma:</strong> I love reading books and playing the piano. I'm also interested in science and technology.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('I love reading books and playing the piano. I am also interested in science and technology.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Sarah:</strong> Emma is very <span class="clickable-word" data-word="intelligent">intelligent</span> too. She won a science competition last year!
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('Emma is very intelligent too. She won a science competition last year!')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Alex:</strong> Wow, that's impressive! We have a science club at school. You should join us.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('Wow, that is impressive! We have a science club at school. You should join us.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Emma:</strong> I'd love to! That sounds <span class="clickable-word" data-word="interesting">interesting</span>.
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('I would love to! That sounds interesting.')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                                <div class="conversation-line">
+                                    <div>
+                                        <strong>Sarah:</strong> See? I told you Emma would fit right in!
+                                    </div>
+                                    <button class="section-audio-btn" onclick="playTextAsAudio('See? I told you Emma would fit right in!')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        photodict: {
+                            title: "Photo Dictionary",
+                            content: `<div class="practice-item">
+                                <h4>Personality Words:</h4>
+                                <div class="photo-dictionary">
+                                    <div class="photo-item" data-word="kind">
+                                        <img src="https://cdn.pixabay.com/photo/2017/01/31/14/26/heart-2024761_1280.png" alt="Kind" class="photo-img">
+                                        <div class="photo-word">Kind</div>
+                                        <div class="photo-meaning">مهربان</div>
+                                    </div>
+                                    <div class="photo-item" data-word="clever">
+                                        <img src="https://cdn.pixabay.com/photo/2016/03/31/19/21/light-bulb-1294829_1280.png" alt="Clever" class="photo-img">
+                                        <div class="photo-word">Clever</div>
+                                        <div class="photo-meaning">باهوش</div>
+                                    </div>
+                                    <div class="photo-item" data-word="brave">
+                                        <img src="https://cdn.pixabay.com/photo/2012/04/14/15/03/shield-34247_1280.png" alt="Brave" class="photo-img">
+                                        <div class="photo-word">Brave</div>
+                                        <div class="photo-meaning">شجاع</div>
+                                    </div>
+                                    <div class="photo-item" data-word="funny">
+                                        <img src="https://cdn.pixabay.com/photo/2012/04/12/13/18/smiley-30079_1280.png" alt="Funny" class="photo-img">
+                                        <div class="photo-word">Funny</div>
+                                        <div class="photo-meaning">بامزه</div>
+                                    </div>
+                                    <div class="photo-item" data-word="hard-working">
+                                        <img src="https://cdn.pixabay.com/photo/2016/03/31/21/33/books-1296045_1280.png" alt="Hard-working" class="photo-img">
+                                        <div class="photo-word">Hard-working</div>
+                                        <div class="photo-meaning">سخت‌کوش</div>
+                                    </div>
+                                    <div class="photo-item" data-word="helpful">
+                                        <img src="https://cdn.pixabay.com/photo/2016/03/31/19/20/hands-1295120_1280.png" alt="Helpful" class="photo-img">
+                                        <div class="photo-word">Helpful</div>
+                                        <div class="photo-meaning">کمک‌کننده</div>
+                                    </div>
+                                </div>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        workbook: {
+                            title: "Workbook",
+                            content: `<div class="workbook-exercise">
+                                <h3 class="exercise-title">تمرینات تعاملی کتاب کار - درس اول</h3>
+                                
+                                <div class="workbook-question">
+                                    <h4>تمرین ۱: کامل کردن جملات</h4>
+                                    <p>جملات زیر را با استفاده از کلمات مناسب کامل کنید:</p>
+                                    <p>1. My sister is very __________. She always helps me with my homework.</p>
+                                    <input type="text" id="answer1" class="workbook-input" placeholder="پاسخ خود را وارد کنید">
+                                    
+                                    <p>2. Ali is __________. He studies for 5 hours every day.</p>
+                                    <input type="text" id="answer2" class="workbook-input" placeholder="پاسخ خود را وارد کنید">
+                                    
+                                    <p>3. My teacher is very __________. She explains everything clearly.</p>
+                                    <input type="text" id="answer3" class="workbook-input" placeholder="پاسخ خود را وارد کنید">
+                                    
+                                    <button class="audio-btn" onclick="checkWorkbookAnswers()" style="margin-top: 15px;">
+                                        <i class="fas fa-check"></i> بررسی پاسخ‌ها
+                                    </button>
+                                </div>
+                                
+                                <div class="workbook-question">
+                                    <h4>تمرین ۲: تطبیق کلمات با معانی</h4>
+                                    <p>کلمات سمت راست را با معانی فارسی آنها در سمت چپ تطبیق دهید:</p>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                                        <div style="padding: 10px; background: #f8f9fa; border-radius: 5px;">مهربان</div>
+                                        <select class="workbook-select" id="match1">
+                                            <option value="">انتخاب کنید</option>
+                                            <option value="kind">kind</option>
+                                            <option value="clever">clever</option>
+                                            <option value="funny">funny</option>
+                                        </select>
+                                        
+                                        <div style="padding: 10px; background: #f8f9fa; border-radius: 5px;">باهوش</div>
+                                        <select class="workbook-select" id="match2">
+                                            <option value="">انتخاب کنید</option>
+                                            <option value="kind">kind</option>
+                                            <option value="clever">clever</option>
+                                            <option value="funny">funny</option>
+                                        </select>
+                                        
+                                        <div style="padding: 10px; background: #f8f9fa; border-radius: 5px;">بامزه</div>
+                                        <select class="workbook-select" id="match3">
+                                            <option value="">انتخاب کنید</option>
+                                            <option value="kind">kind</option>
+                                            <option value="clever">clever</option>
+                                            <option value="funny">funny</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="workbook-question">
+                                    <h4>تمرین ۳: مرتب کردن کلمات و تشکیل جمله</h4>
+                                    <p>کلمات زیر را به ترتیب صحیح مرتب کنید تا جمله معناداری تشکیل شود:</p>
+                                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                                        <div id="wordSort" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+                                            <div class="sortable-word" data-word="is">is</div>
+                                            <div class="sortable-word" data-word="My">My</div>
+                                            <div class="sortable-word" data-word="friend">friend</div>
+                                            <div class="sortable-word" data-word="very">very</div>
+                                            <div class="sortable-word" data-word="kind">kind</div>
+                                        </div>
+                                        <div id="sentenceResult" style="min-height: 40px; border: 1px dashed #ccc; padding: 10px; border-radius: 5px; margin-bottom: 10px;"></div>
+                                        <button class="audio-btn small" onclick="checkSentence()">
+                                            <i class="fas fa-check"></i> بررسی جمله
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>`,
+                            audio: null
+                        },
+                        quiz: {
+                            title: "Quiz",
+                            content: `<div class="quiz-container">
+                                <h3 class="exercise-title">آزمون درس اول - شخصیت</h3>
+                                <p>این آزمون شامل ۱۰ سوال است. برای هر سوال گزینه صحیح را انتخاب کنید.</p>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۱: معنی کلمه "brave" چیست؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option" data-correct="true">شجاع</div>
+                                        <div class="quiz-option">مهربان</div>
+                                        <div class="quiz-option">باهوش</div>
+                                        <div class="quiz-option">کمک‌کننده</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۲: جمله "She is very kind" به چه معناست؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">او بسیار باهوش است</div>
+                                        <div class="quiz-option" data-correct="true">او بسیار مهربان است</div>
+                                        <div class="quiz-option">او بسیار شجاع است</div>
+                                        <div class="quiz-option">او بسیار سخت‌کوش است</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۳: کدام گزینه مترادف "clever" است؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">kind</div>
+                                        <div class="quiz-option">brave</div>
+                                        <div class="quiz-option" data-correct="true">smart</div>
+                                        <div class="quiz-option">helpful</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۴: کدام جمله از لحاظ دستوری صحیح است؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">They is happy.</div>
+                                        <div class="quiz-option">I are student.</div>
+                                        <div class="quiz-option" data-correct="true">We are friends.</div>
+                                        <div class="quiz-option">She am clever.</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۵: جمله منفی "He is talkative" کدام است؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">He not is talkative.</div>
+                                        <div class="quiz-option" data-correct="true">He is not talkative.</div>
+                                        <div class="quiz-option">He isn't talkative.</div>
+                                        <div class="quiz-option">گزینه ۲ و ۳ هر دو صحیح هستند</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۶: "__________ your brother hard-working?"</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Am</div>
+                                        <div class="quiz-option" data-correct="true">Is</div>
+                                        <div class="quiz-option">Are</div>
+                                        <div class="quiz-option">Be</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۷: کدام کلمه توصیف کننده شخصیت نیست؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">kind</div>
+                                        <div class="quiz-option">clever</div>
+                                        <div class="quiz-option" data-correct="true">book</div>
+                                        <div class="quiz-option">brave</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۸: "My friends __________ very helpful."</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">is</div>
+                                        <div class="quiz-option">am</div>
+                                        <div class="quiz-option" data-correct="true">are</div>
+                                        <div class="quiz-option">be</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۹: جمله سوالی "You are nervous" کدام است؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">You are nervous?</div>
+                                        <div class="quiz-option">Are you nervous?</div>
+                                        <div class="quiz-option">You nervous are?</div>
+                                        <div class="quiz-option" data-correct="true">گزینه ۲ صحیح است</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-question">
+                                    <h4>سوال ۱۰: کدام جمله از لحاظ معنا با دیگر جملات متفاوت است؟</h4>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">He is a kind person.</div>
+                                        <div class="quiz-option">She is very helpful.</div>
+                                        <div class="quiz-option" data-correct="true">It is a red book.</div>
+                                        <div class="quiz-option">They are brave firefighters.</div>
+                                    </div>
+                                </div>
+                                
+                                <button class="submit-btn" onclick="submitQuiz()">
+                                    <i class="fas fa-paper-plane"></i> ارسال پاسخ‌ها
+                                </button>
+                            </div>`,
+                            audio: null
+                        }
+                    }
+                },
+                2: {
+                    title: "Lesson 2: Travel",
+                    sections: {
+                        conversation: {
+                            title: "Conversation",
+                            content: `<div class="conversation-line">
+                                <div>
+                                    <strong>Receptionist:</strong> Welcome to our hotel sir, how can I help you?
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Welcome to our hotel sir, how can I help you?')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Tourist:</strong> My name is Paul Kress. I'm from Germany. I have a <span class="clickable-word" data-word="reservation">reservation</span> here.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('My name is Paul Kress. I am from Germany. I have a reservation here.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Receptionist:</strong> I see! Are you staying here for two nights?
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('I see! Are you staying here for two nights?')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Tourist:</strong> Yes, my wife and I are visiting Tehran for three days.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Yes, my wife and I are visiting Tehran for three days.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Receptionist:</strong> Where is she now? I need to check her <span class="clickable-word" data-word="passport">passport</span>.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Where is she now? I need to check her passport.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Tourist:</strong> She's standing over there, by the gift shop. Here is her passport.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('She is standing over there, by the gift shop. Here is her passport.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="conversation-line">
+                                <div>
+                                    <strong>Receptionist:</strong> Thank you. This is your key. It's room 213. Hope you enjoy your stay in Tehran.
+                                </div>
+                                <button class="section-audio-btn" onclick="playTextAsAudio('Thank you. This is your key. It is room 213. Hope you enjoy your stay in Tehran.')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>`,
+                            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        }
+                        // سایر بخش‌های درس 2
+                    }
+                }
+                // سایر دروس
+            };
+
+            // دیکشنری کلمات با کلمات مرتبط
+            const wordDictionary = {
+                "friend": {
+                    pronunciation: "/frend/",
+                    meaning: "دوست",
+                    synonyms: "companion, pal",
+                    relatedWords: [
+                        {word: "friendship", meaning: "دوستی", pronunciation: "/ˈfrend.ʃɪp/"},
+                        {word: "friendly", meaning: "دوستانه", pronunciation: "/ˈfrend.li/"},
+                        {word: "befriend", meaning: "دوست شدن با", pronunciation: "/bɪˈfrend/"}
+                    ],
+                    example: "My best friend is very kind.",
+                    exampleTranslation: "بهترین دوست من بسیار مهربان است."
+                },
+                "clever": {
+                    pronunciation: "/ˈklev.ər/",
+                    meaning: "باهوش، زرنگ",
+                    synonyms: "smart, intelligent",
+                    relatedWords: [
+                        {word: "cleverness", meaning: "هوشمندی", pronunciation: "/ˈklev.ə.nəs/"},
+                        {word: "cleverly", meaning: "به طور هوشمندانه", pronunciation: "/ˈklev.ə.li/"}
+                    ],
+                    example: "She is a clever student.",
+                    exampleTranslation: "او یک دانش‌آموز باهوش است."
+                },
+                "kind": {
+                    pronunciation: "/kaɪnd/",
+                    meaning: "مهربان",
+                    synonyms: "nice, gentle",
+                    relatedWords: [
+                        {word: "kindness", meaning: "مهربانی", pronunciation: "/ˈkaɪnd.nəs/"},
+                        {word: "kindly", meaning: "مهربانانه", pronunciation: "/ˈkaɪnd.li/"}
+                    ],
+                    example: "He is a kind person.",
+                    exampleTranslation: "او یک فرد مهربان است."
+                },
+                "hard-working": {
+                    pronunciation: "/ˌhɑːrd ˈwɜːr.kɪŋ/",
+                    meaning: "سخت‌کوش",
+                    synonyms: "diligent, industrious",
+                    relatedWords: [
+                        {word: "hard work", meaning: "کار سخت", pronunciation: "/ˌhɑːrd ˈwɜːrk/"},
+                        {word: "worker", meaning: "کارگر", pronunciation: "/ˈwɜːr.kər/"}
+                    ],
+                    example: "She is a hard-working student.",
+                    exampleTranslation: "او یک دانش‌آموز سخت‌کوش است."
+                },
+                "helpful": {
+                    pronunciation: "/ˈhelp.fəl/",
+                    meaning: "کمک‌کننده",
+                    synonyms: "useful, supportive",
+                    relatedWords: [
+                        {word: "help", meaning: "کمک", pronunciation: "/help/"},
+                        {word: "helpless", meaning: "بی‌کمک", pronunciation: "/ˈhelp.ləs/"}
+                    ],
+                    example: "The teacher is very helpful.",
+                    exampleTranslation: "معلم بسیار کمک‌کننده است."
+                },
+                "reservation": {
+                    pronunciation: "/ˌrez.ərˈveɪ.ʃən/",
+                    meaning: "رزرواسیون",
+                    synonyms: "booking, appointment",
+                    relatedWords: [
+                        {word: "reserve", meaning: "رزرو کردن", pronunciation: "/rɪˈzɜːrv/"},
+                        {word: "reserved", meaning: "محفوظ", pronunciation: "/rɪˈzɜːrvd/"}
+                    ],
+                    example: "I have a hotel reservation.",
+                    exampleTranslation: "من یک رزرو هتل دارم."
+                },
+                "passport": {
+                    pronunciation: "/ˈpæs.pɔːrt/",
+                    meaning: "گذرنامه",
+                    synonyms: "ID, document",
+                    relatedWords: [
+                        {word: "pass", meaning: "عبور", pronunciation: "/pæs/"},
+                        {word: "port", meaning: "بندر", pronunciation: "/pɔːrt/"}
+                    ],
+                    example: "I need my passport to travel.",
+                    exampleTranslation: "برای سفر به گذرنامه نیاز دارم."
+                },
+                "angry": {
+                    pronunciation: "/ˈæŋ.ɡri/",
+                    meaning: "عصبانی",
+                    synonyms: "mad, upset",
+                    relatedWords: [
+                        {word: "anger", meaning: "خشم", pronunciation: "/ˈæŋ.ɡər/"},
+                        {word: "angrily", meaning: "با عصبانیت", pronunciation: "/ˈæŋ.ɡrə.li/"}
+                    ],
+                    example: "The teacher was angry with the students.",
+                    exampleTranslation: "معلم از دانش‌آموزان عصبانی بود."
+                },
+                "brave": {
+                    pronunciation: "/breɪv/",
+                    meaning: "شجاع",
+                    synonyms: "courageous, fearless",
+                    relatedWords: [
+                        {word: "bravery", meaning: "شجاعت", pronunciation: "/ˈbreɪ.vər.i/"},
+                        {word: "bravely", meaning: "با شجاعت", pronunciation: "/ˈbreɪv.li/"}
+                    ],
+                    example: "Firefighters are very brave.",
+                    exampleTranslation: "آتش‌نشان‌ها بسیار شجاع هستند."
+                },
+                "careless": {
+                    pronunciation: "/ˈker.ləs/",
+                    meaning: "بی‌دقت",
+                    synonyms: "negligent, inattentive",
+                    relatedWords: [
+                        {word: "carelessness", meaning: "بی‌دقتی", pronunciation: "/ˈker.lə.snəs/"},
+                        {word: "carelessly", meaning: "با بی‌دقتی", pronunciation: "/ˈker.ləs.li/"}
+                    ],
+                    example: "He made a careless mistake.",
+                    exampleTranslation: "او یک اشتباه بی‌دقتی کرد."
+                },
+                "funny": {
+                    pronunciation: "/ˈfʌn.i/",
+                    meaning: "بامزه",
+                    synonyms: "humorous, amusing",
+                    relatedWords: [
+                        {word: "fun", meaning: "سرگرمی", pronunciation: "/fʌn/"},
+                        {word: "funnily", meaning: "به طور بامزه", pronunciation: "/ˈfʌn.əl.i/"}
+                    ],
+                    example: "The clown is very funny.",
+                    exampleTranslation: "دلقک بسیار بامزه است."
+                },
+                "friendly": {
+                    pronunciation: "/ˈfrend.li/",
+                    meaning: "دوستانه",
+                    synonyms: "amicable, warm",
+                    relatedWords: [
+                        {word: "friend", meaning: "دوست", pronunciation: "/frend/"},
+                        {word: "friendship", meaning: "دوستی", pronunciation: "/ˈfrend.ʃɪp/"}
+                    ],
+                    example: "The people in this town are very friendly.",
+                    exampleTranslation: "مردم این شهر بسیار دوستانه هستند."
+                },
+                "outgoing": {
+                    pronunciation: "/ˌaʊtˈɡoʊ.ɪŋ/",
+                    meaning: "برون‌گرا، اجتماعی",
+                    synonyms: "sociable, extroverted",
+                    relatedWords: [
+                        {word: "outgo", meaning: "خرج کردن", pronunciation: "/ˌaʊtˈɡoʊ/"},
+                        {word: "outgoingness", meaning: "برون‌گرایی", pronunciation: "/ˌaʊtˈɡoʊ.ɪŋ.nəs/"}
+                    ],
+                    example: "She has an outgoing personality.",
+                    exampleTranslation: "او شخصیت برون‌گرایی دارد."
+                },
+                "intelligent": {
+                    pronunciation: "/ɪnˈtel.ə.dʒənt/",
+                    meaning: "هوشمند",
+                    synonyms: "smart, bright",
+                    relatedWords: [
+                        {word: "intelligence", meaning: "هوش", pronunciation: "/ɪnˈtel.ə.dʒəns/"},
+                        {word: "intelligently", meaning: "به طور هوشمندانه", pronunciation: "/ɪnˈtel.ə.dʒənt.li/"}
+                    ],
+                    example: "He is an intelligent student.",
+                    exampleTranslation: "او یک دانش‌آموز هوشمند است."
+                },
+                "interesting": {
+                    pronunciation: "/ˈɪn.trəs.tɪŋ/",
+                    meaning: "جالب",
+                    synonyms: "fascinating, engaging",
+                    relatedWords: [
+                        {word: "interest", meaning: "علاقه", pronunciation: "/ˈɪn.trəst/"},
+                        {word: "interested", meaning: "علاقه‌مند", pronunciation: "/ˈɪn.trəs.tɪd/"}
+                    ],
+                    example: "This book is very interesting.",
+                    exampleTranslation: "این کتاب بسیار جالب است."
+                },
+                "talkative": {
+                    pronunciation: "/ˈtɔː.kə.tɪv/",
+                    meaning: "پرحرف",
+                    synonyms: "chatty, loquacious",
+                    relatedWords: [
+                        {word: "talk", meaning: "صحبت کردن", pronunciation: "/tɔːk/"},
+                        {word: "talkativeness", meaning: "پرحرفی", pronunciation: "/ˈtɔː.kə.tɪv.nəs/"}
+                    ],
+                    example: "My sister is very talkative.",
+                    exampleTranslation: "خواهرم بسیار پرحرف است."
+                },
+                "patient": {
+                    pronunciation: "/ˈpeɪ.ʃənt/",
+                    meaning: "صبور",
+                    synonyms: "tolerant, enduring",
+                    relatedWords: [
+                        {word: "patience", meaning: "صبر", pronunciation: "/ˈpeɪ.ʃəns/"},
+                        {word: "patiently", meaning: "با صبر", pronunciation: "/ˈpeɪ.ʃənt.li/"}
+                    ],
+                    example: "A good teacher must be patient.",
+                    exampleTranslation: "یک معلم خوب باید صبور باشد."
+                },
+                "quiet": {
+                    pronunciation: "/kwaɪət/",
+                    meaning: "ساکت، آرام",
+                    synonyms: "silent, calm",
+                    relatedWords: [
+                        {word: "quietly", meaning: "به آرامی", pronunciation: "/ˈkwaɪ.ət.li/"},
+                        {word: "quietness", meaning: "آرامی", pronunciation: "/ˈkwaɪ.ət.nəs/"}
+                    ],
+                    example: "The library is a quiet place.",
+                    exampleTranslation: "کتابخانه یک مکان آرام است."
+                },
+                "serious": {
+                    pronunciation: "/ˈsɪə.ri.əs/",
+                    meaning: "جدی",
+                    synonyms: "solemn, earnest",
+                    relatedWords: [
+                        {word: "seriously", meaning: "به طور جدی", pronunciation: "/ˈsɪə.ri.əs.li/"},
+                        {word: "seriousness", meaning: "جدیت", pronunciation: "/ˈsɪə.ri.əs.nəs/"}
+                    ],
+                    example: "He has a serious expression.",
+                    exampleTranslation: "او حالتی جدی دارد."
+                },
+                "shy": {
+                    pronunciation: "/ʃaɪ/",
+                    meaning: "خجالتی",
+                    synonyms: "timid, bashful",
+                    relatedWords: [
+                        {word: "shyness", meaning: "خجالت", pronunciation: "/ˈʃaɪ.nəs/"},
+                        {word: "shyly", meaning: "با خجالت", pronunciation: "/ˈʃaɪ.li/"}
+                    ],
+                    example: "The new student is very shy.",
+                    exampleTranslation: "دانش‌آموز جدید بسیار خجالتی است."
+                },
+                "rude": {
+                    pronunciation: "/ruːd/",
+                    meaning: "بی‌ادب",
+                    synonyms: "impolite, disrespectful",
+                    relatedWords: [
+                        {word: "rudeness", meaning: "بی‌ادبی", pronunciation: "/ˈruːd.nəs/"},
+                        {word: "rudely", meaning: "با بی‌ادبی", pronunciation: "/ˈruːd.li/"}
+                    ],
+                    example: "It is rude to interrupt people.",
+                    exampleTranslation: "قطع کردن صحبت دیگران بی‌ادبی است."
+                },
+                "generous": {
+                    pronunciation: "/ˈdʒen.ər.əs/",
+                    meaning: "سخاوتمند",
+                    synonyms: "charitable, giving",
+                    relatedWords: [
+                        {word: "generosity", meaning: "سخاوت", pronunciation: "/ˌdʒen.əˈrɒs.ə.ti/"},
+                        {word: "generously", meaning: "با سخاوت", pronunciation: "/ˈdʒen.ər.əs.li/"}
+                    ],
+                    example: "My grandmother is very generous.",
+                    exampleTranslation: "مادربزرگ من بسیار سخاوتمند است."
+                }
+            };
+
+            // متغیرهای جهانی
+            let currentLesson = null;
+            let currentSection = null;
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            const volumeSlider = document.getElementById('volumeSlider');
+            let isMusicPlaying = false;
+
+            // راه‌اندازی اولیه
+            initializeApp();
+
+            function initializeApp() {
+                setupEventListeners();
+                // تنظیم صدا روی 30% به صورت پیش‌فرض
+                bgMusic.volume = 0.3;
+                volumeSlider.value = 0.3;
+            }
+
+            function setupEventListeners() {
+                // دکمه موسیقی
+                musicToggle.addEventListener('click', toggleMusic);
+                
+                // کنترل صدا
+                volumeSlider.addEventListener('input', function() {
+                    bgMusic.volume = this.value;
+                });
+                
+                // دکمه راهنما
+                document.getElementById('helpBtn').addEventListener('click', showHelp);
+                
+                // دکمه بازگشت
+                document.getElementById('backToMain').addEventListener('click', loadMainPage);
+                
+                // کلیک روی کارت‌های درس
+                document.querySelectorAll('.lesson-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const lessonNum = this.getAttribute('data-lesson');
+                        loadLessonPage(lessonNum);
+                    });
+                });
+                
+                // دکمه‌های بخش‌های درس
+                document.querySelectorAll('.section-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const section = this.getAttribute('data-section');
+                        loadSectionContent(section);
+                    });
+                });
+                
+                // بستن پاپ‌آپ دیکشنری
+                document.querySelector('.close-popup').addEventListener('click', closeDictionary);
+                
+                // پخش کلمه و مثال در دیکشنری
+                document.getElementById('playWord').addEventListener('click', playWordAudio);
+                document.getElementById('playExample').addEventListener('click', playExampleAudio);
+                
+                // بستن دیکشنری با کلیک خارج از آن
+                document.addEventListener('click', function(event) {
+                    const popup = document.getElementById('dictionaryPopup');
+                    if (event.target === popup) {
+                        closeDictionary();
+                    }
+                });
+                
+                // مدیریت انتخاب گزینه‌های آزمون
+                document.addEventListener('click', function(event) {
+                    if (event.target.classList.contains('quiz-option')) {
+                        const options = event.target.parentElement.querySelectorAll('.quiz-option');
+                        options.forEach(opt => opt.classList.remove('selected'));
+                        event.target.classList.add('selected');
+                    }
+                });
+                
+                // مدیریت Photo Dictionary
+                document.addEventListener('click', function(event) {
+                    if (event.target.closest('.photo-item')) {
+                        const word = event.target.closest('.photo-item').getAttribute('data-word');
+                        showWordInfo(word);
+                    }
+                });
+            }
+
+            function toggleMusic() {
+                if (isMusicPlaying) {
+                    bgMusic.pause();
+                    musicToggle.textContent = '🔇';
+                    musicToggle.style.animation = 'none';
+                } else {
+                    bgMusic.play().catch(e => {
+                        console.log('اتوماتیک پخش موسیقی مجاز نیست');
+                        alert('برای پخش موسیقی، لطفا یک بار روی صفحه کلیک کنید');
+                    });
+                    musicToggle.textContent = '🔊';
+                    musicToggle.style.animation = 'pulse 2s infinite';
+                }
+                isMusicPlaying = !isMusicPlaying;
+            }
+
+            function showHelp() {
+                alert('راهنمای استفاده از کتاب:\n\n- برای پخش/توقف موسیقی زمینه روی دکمه 🔊 کلیک کنید\n- برای تنظیم صدا از نوار کشویی استفاده کنید\n- برای انتخاب درس روی کارت درس مورد نظر کلیک کنید\n- در هر درس می‌توانید به بخش‌های مختلف دسترسی پیدا کنید\n- روی کلمات انگلیسی کلیک کنید تا معنی و اطلاعات آنها نمایش داده شود\n- از دکمه‌های 🔊 برای پخش تلفظ کلمات و جملات استفاده کنید\n- برای بازگشت به صفحه اصلی از دکمه "بازگشت" استفاده کنید');
+            }
+
+            function loadMainPage() {
+                document.getElementById('mainPage').classList.add('active');
+                document.getElementById('lessonPage').classList.remove('active');
+                currentLesson = null;
+            }
+
+            function loadLessonPage(lessonNum) {
+                currentLesson = lessonNum;
+                const lessonData = lessonsData[lessonNum];
+                
+                if (!lessonData) {
+                    alert('این درس هنوز آماده نیست!');
+                    return;
+                }
+                
+                document.getElementById('lessonTitle').textContent = lessonData.title;
+                document.getElementById('mainPage').classList.remove('active');
+                document.getElementById('lessonPage').classList.add('active');
+                
+                // بارگذاری محتوای پیش‌فرض
+                loadSectionContent('conversation');
+            }
+
+            function loadSectionContent(section) {
+                if (!currentLesson) return;
+                
+                currentSection = section;
+                const sectionData = lessonsData[currentLesson].sections[section];
+                
+                if (!sectionData) {
+                    document.getElementById('sectionContent').innerHTML = `
+                        <h2 class="section-title">${section}</h2>
+                        <div class="text-content">
+                            <div class="practice-item">
+                                <p>این بخش به زودی اضافه خواهد شد.</p>
+                                <p style="text-align: center; margin-top: 20px;">
+                                    <i class="fas fa-tools" style="font-size: 3em; color: var(--primary);"></i>
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const contentDiv = document.getElementById('sectionContent');
+                
+                // اضافه کردن دکمه پخش برای عنوان بخش
+                const audioButton = sectionData.audio ? 
+                    `<button class="section-audio-btn" onclick="playSectionAudio('${sectionData.audio}')" title="پخش فایل صوتی این بخش">
+                        <i class="fas fa-volume-up"></i>
+                    </button>` : '';
+                
+                contentDiv.innerHTML = `
+                    <h2 class="section-title">
+                        ${sectionData.title}
+                        ${audioButton}
+                    </h2>
+                    <div class="text-content" id="interactiveText">${sectionData.content}</div>
+                `;
+                
+                // فعال کردن قابلیت کلیک روی کلمات
+                setupWordClickListeners();
+                
+                // راه‌اندازی بخش Find It
+                if (section === 'findit') {
+                    setupFindIt();
+                }
+                
+                // راه‌اندازی تمرینات کتاب کار
+                if (section === 'workbook') {
+                    setupWorkbook();
+                }
+            }
+
+            function setupFindIt() {
+                const finditText = document.getElementById('finditText');
+                if (!finditText) return;
+                
+                const text = finditText.innerHTML;
+                const words = text.split(/(\s+)/);
+                
+                const newText = words.map(word => {
+                    const cleanWord = word.trim();
+                    if (cleanWord.match(/\b(am|is|are|'m|'s|'re)\b/i)) {
+                        return `<span class="findit-word" data-correct="true">${word}</span>`;
+                    }
+                    return word;
+                }).join('');
+                
+                finditText.innerHTML = newText;
+                
+                // اضافه کردن event listener برای کلمات
+                finditText.querySelectorAll('.findit-word').forEach(word => {
+                    word.addEventListener('click', function() {
+                        this.classList.toggle('selected');
+                    });
+                });
+            }
+
+            function setupWorkbook() {
+                // راه‌اندازی تمرین مرتب کردن کلمات
+                const wordSort = document.getElementById('wordSort');
+                if (wordSort) {
+                    const words = Array.from(wordSort.querySelectorAll('.sortable-word'));
+                    words.forEach(word => {
+                        word.addEventListener('click', function() {
+                            const sentenceResult = document.getElementById('sentenceResult');
+                            sentenceResult.appendChild(this.cloneNode(true));
+                            this.style.display = 'none';
+                        });
+                    });
+                }
+            }
+
+            function setupWordClickListeners() {
+                document.querySelectorAll('.clickable-word').forEach(word => {
+                    word.addEventListener('click', function() {
+                        const wordText = this.getAttribute('data-word');
+                        showWordInfo(wordText);
+                        // پخش صدای کلیک
+                        playClickSound();
+                    });
+                });
+            }
+
+            function playClickSound() {
+                // ایجاد صدای کلیک ساده
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            }
+
+            function showWordInfo(word) {
+                const wordData = getWordData(word);
+                
+                document.getElementById('wordTitle').textContent = word;
+                document.getElementById('wordPronunciation').textContent = wordData.pronunciation;
+                document.getElementById('wordMeaning').textContent = wordData.meaning;
+                document.getElementById('wordSynonyms').textContent = wordData.synonyms;
+                document.getElementById('wordExample').textContent = wordData.example;
+                document.getElementById('exampleTranslation').textContent = wordData.exampleTranslation;
+                
+                // نمایش کلمات مرتبط
+                const relatedWordsList = document.getElementById('relatedWordsList');
+                relatedWordsList.innerHTML = '';
+                
+                if (wordData.relatedWords && wordData.relatedWords.length > 0) {
+                    wordData.relatedWords.forEach(relatedWord => {
+                        const item = document.createElement('div');
+                        item.className = 'related-word-item clickable-word';
+                        item.setAttribute('data-word', relatedWord.word);
+                        item.innerHTML = `
+                            <span>${relatedWord.word}</span>
+                            <span>${relatedWord.meaning} (${relatedWord.pronunciation})</span>
+                        `;
+                        item.addEventListener('click', function() {
+                            showWordInfo(relatedWord.word);
+                        });
+                        relatedWordsList.appendChild(item);
+                    });
+                } else {
+                    relatedWordsList.innerHTML = '<p>هیچ کلمه مرتبطی یافت نشد</p>';
+                }
+                
+                document.getElementById('dictionaryPopup').style.display = 'block';
+            }
+
+            function getWordData(word) {
+                return wordDictionary[word.toLowerCase()] || {
+                    pronunciation: "---",
+                    meaning: "معنی یافت نشد",
+                    synonyms: "---",
+                    relatedWords: [],
+                    example: "مثال موجود نیست",
+                    exampleTranslation: "---"
+                };
+            }
+
+            function closeDictionary() {
+                document.getElementById('dictionaryPopup').style.display = 'none';
+            }
+
+            function playWordAudio() {
+                const word = document.getElementById('wordTitle').textContent;
+                playTextAsAudio(word);
+            }
+
+            function playExampleAudio() {
+                const exampleText = document.getElementById('wordExample').textContent;
+                playTextAsAudio(exampleText);
+            }
+
+            function playSectionAudio(audioFile) {
+                // پخش فایل صوتی بخش
+                const audio = new Audio(audioFile);
+                audio.play().catch(e => {
+                    console.log('پخش صدا با مشکل مواجه شد');
+                    alert('فایل صوتی در دسترس نیست. لطفا بعدا تلاش کنید.');
+                });
+            }
+
+            function playTextAsAudio(text) {
+                // استفاده از Web Speech API برای تبدیل متن به گفتار
+                if ('speechSynthesis' in window) {
+                    // توقف هر گفتار در حال پخش
+                    window.speechSynthesis.cancel();
+                    
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+                    window.speechSynthesis.speak(utterance);
+                } else {
+                    alert('مرورگر شما از قابلیت تبدیل متن به گفتار پشتیبانی نمی‌کند');
+                }
+            }
+
+            // توابع مربوط به تمرینات کتاب کار
+            function checkWorkbookAnswers() {
+                const answer1 = document.getElementById('answer1').value.toLowerCase();
+                const answer2 = document.getElementById('answer2').value.toLowerCase();
+                const answer3 = document.getElementById('answer3').value.toLowerCase();
+                
+                let score = 0;
+                let message = "نتایج:\n\n";
+                
+                if (answer1 === "helpful" || answer1 === "مهربان") {
+                    message += "سوال ۱: ✅ صحیح\n";
+                    score++;
+                } else {
+                    message += "سوال ۱: ❌ نادرست (پاسخ صحیح: helpful)\n";
+                }
+                
+                if (answer2 === "hard-working" || answer2 === "سخت کوش") {
+                    message += "سوال ۲: ✅ صحیح\n";
+                    score++;
+                } else {
+                    message += "سوال ۲: ❌ نادرست (پاسخ صحیح: hard-working)\n";
+                }
+                
+                if (answer3 === "patient" || answer3 === "صبور") {
+                    message += "سوال ۳: ✅ صحیح\n";
+                    score++;
+                } else {
+                    message += "سوال ۳: ❌ نادرست (پاسخ صحیح: patient)\n";
+                }
+                
+                message += `\nامتیاز شما: ${score} از 3`;
+                alert(message);
+            }
+
+            function checkSentence() {
+                const sentenceResult = document.getElementById('sentenceResult');
+                const words = Array.from(sentenceResult.querySelectorAll('.sortable-word'));
+                const sentence = words.map(word => word.textContent).join(' ');
+                
+                if (sentence.toLowerCase() === "my friend is very kind") {
+                    alert('✅ آفرین! جمله شما صحیح است: ' + sentence);
+                } else {
+                    alert('❌ جمله شما نادرست است. جمله صحیح: My friend is very kind');
+                }
+            }
+
+            // توابع مربوط به بخش Find It
+            function checkFindItAnswers() {
+                const selectedWords = document.querySelectorAll('.findit-word.selected');
+                const correctWords = document.querySelectorAll('.findit-word[data-correct="true"]');
+                
+                let correctCount = 0;
+                selectedWords.forEach(word => {
+                    if (word.getAttribute('data-correct') === 'true') {
+                        correctCount++;
+                        word.style.backgroundColor = 'rgba(76, 217, 100, 0.3)';
+                    } else {
+                        word.style.backgroundColor = 'rgba(255, 59, 48, 0.3)';
+                    }
+                });
+                
+                const resultDiv = document.getElementById('finditResult');
+                if (correctCount === correctWords.length) {
+                    resultDiv.innerHTML = '<span style="color: var(--success);">✅ آفرین! همه پاسخ‌های شما صحیح است.</span>';
+                } else {
+                    resultDiv.innerHTML = `<span style="color: var(--danger);">❌ شما ${correctCount} از ${correctWords.length} پاسخ صحیح را انتخاب کرده‌اید.</span>`;
+                }
+            }
+
+            // توابع مربوط به آزمون
+            function submitQuiz() {
+                const selectedOptions = document.querySelectorAll('.quiz-option.selected');
+                let score = 0;
+                let totalQuestions = document.querySelectorAll('.quiz-question').length;
+                
+                selectedOptions.forEach(option => {
+                    if (option.getAttribute('data-correct') === 'true') {
+                        score++;
+                        option.style.backgroundColor = 'rgba(76, 217, 100, 0.3)';
+                    } else {
+                        option.style.backgroundColor = 'rgba(255, 59, 48, 0.3)';
+                    }
+                });
+                
+                // نشان دادن پاسخ‌های صحیح برای سوالاتی که پاسخ داده نشده
+                document.querySelectorAll('.quiz-question').forEach(question => {
+                    const selected = question.querySelector('.quiz-option.selected');
+                    if (!selected) {
+                        const correctOption = question.querySelector('.quiz-option[data-correct="true"]');
+                        correctOption.style.backgroundColor = 'rgba(76, 217, 100, 0.3)';
+                    }
+                });
+                
+                alert(`آزمون به پایان رسید!\n\nامتیاز شما: ${score} از ${totalQuestions}\n\n${score >= 7 ? 'آفرین! عملکرد عالی داشتید.' : score >= 5 ? 'عملکرد خوبی داشتید.' : 'نیاز به مطالعه بیشتر دارید.'}`);
+            }
+
+            // صادر کردن توابع برای استفاده در HTML
+            window.playSectionAudio = playSectionAudio;
+            window.playTextAsAudio = playTextAsAudio;
+            window.checkWorkbookAnswers = checkWorkbookAnswers;
+            window.checkSentence = checkSentence;
+            window.checkFindItAnswers = checkFindItAnswers;
+            window.submitQuiz = submitQuiz;
+        });
+    </script>
+</body>
+</html>
